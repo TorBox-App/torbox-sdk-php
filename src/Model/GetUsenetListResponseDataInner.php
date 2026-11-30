@@ -50,7 +50,7 @@ class GetUsenetListResponseDataInner implements ModelInterface, ArrayAccess, \Js
      *
      * @var string
      */
-    protected static $openAPIModelName = 'GetUsenetListResponse_data_inner';
+    protected static $openAPIModelName = 'GetUsenetListResponseDataInner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -436,6 +436,9 @@ class GetUsenetListResponseDataInner implements ModelInterface, ArrayAccess, \Js
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -454,7 +457,7 @@ class GetUsenetListResponseDataInner implements ModelInterface, ArrayAccess, \Js
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
     public function getId()
     {
@@ -464,7 +467,7 @@ class GetUsenetListResponseDataInner implements ModelInterface, ArrayAccess, \Js
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return self
      */

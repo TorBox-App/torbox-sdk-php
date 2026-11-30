@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional]
+**id** | **int** |  |
 **createdAt** | **string** |  | [optional]
 **lastChecked** | **string** |  | [optional]
 **authId** | **string** |  | [optional]

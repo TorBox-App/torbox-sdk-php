@@ -61,7 +61,7 @@ class GetTorrentListResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'success' => 'bool',
         'error' => 'string',
         'detail' => 'string',
-        'data' => '\TorBox\Sdk\Model\GetTorrentListResponseDataInner[]'
+        'data' => 'mixed'
     ];
 
     /**
@@ -87,7 +87,7 @@ class GetTorrentListResponse implements ModelInterface, ArrayAccess, \JsonSerial
         'success' => false,
         'error' => false,
         'detail' => false,
-        'data' => false
+        'data' => true
     ];
 
     /**
@@ -401,7 +401,7 @@ class GetTorrentListResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets data
      *
-     * @return \TorBox\Sdk\Model\GetTorrentListResponseDataInner[]|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -411,14 +411,21 @@ class GetTorrentListResponse implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets data
      *
-     * @param \TorBox\Sdk\Model\GetTorrentListResponseDataInner[]|null $data data
+     * @param mixed|null $data data
      *
      * @return self
      */
     public function setData($data)
     {
         if (is_null($data)) {
-            throw new \InvalidArgumentException('non-nullable data cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'data');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('data', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['data'] = $data;
 

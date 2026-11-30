@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** |  | [optional]
+**id** | **int** |  |
 **createdAt** | **string** |  | [optional]
 **updatedAt** | **string** |  | [optional]
 **authId** | **string** |  | [optional]
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **eta** | **float** |  | [optional]
 **progress** | **float** |  | [optional]
 **size** | **int** |  | [optional]
-**downloadId** | **string** |  | [optional]
+**downloadId** | **int** |  | [optional]
 **files** | [**\TorBox\Sdk\Model\GetTorrentListResponseDataInnerFilesInner[]**](GetTorrentListResponseDataInnerFilesInner.md) |  | [optional]
 **active** | **bool** |  | [optional]
 **cached** | **bool** |  | [optional]

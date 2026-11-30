@@ -723,12 +723,12 @@ No authorization required
 ## `getTorrentList()`
 
 ```php
-getTorrentList($id, $bypassCache, $offset, $limit, $files, $active): \TorBox\Sdk\Model\GetTorrentListResponse
+getTorrentList($id, $bypassCache, $offset, $limit, $files, $active, $cached, $airlocked, $hasTags, $tag, $tagMatch, $downloadState, $progress, $downloadSpeed, $eta, $size, $private, $seed, $hasMagnet, $seeds, $peers, $uploadSpeed, $ratio): \TorBox\Sdk\Model\GetTorrentListResponse
 ```
 
 Get Torrent List
 
-### Overview  Gets the user's torrent list. This gives you the needed information to perform other torrent actions. This information only gets updated every 600 seconds, or when the _Request Update On Torrent_ request is sent to the _relay API_.  #### Download States:  - \"downloading\" -> The torrent is currently downloading.  - \"uploading\" -> The torrent is currently seeding.  - \"stalled (no seeds)\" -> The torrent is trying to download, but there are no seeds connected to download from.  - \"paused\" -> The torrent is paused.  - \"completed\" -> The torrent is completely downloaded. Do not use this for download completion status.  - \"cached\" -> The torrent is cached from the server.  - \"metaDL\" -> The torrent is downloading metadata from the hoard.  - \"checkingResumeData\" -> The torrent is checking resumable data.   All other statuses are basic qBittorrent states. [Check out here for the full list](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-4.1)#torrent-management).  ### Authorization  Requires an API key using the Authorization Bearer Header.
+### Overview  Gets the user's torrent list. This gives you the needed information to perform other torrent actions. This information only gets updated every 600 seconds, or when the _Request Update On Torrent_ request is sent to the _relay API_.  Without an `id`, the `data` key is a list of torrents. With an `id`, it is that one torrent as an object, not a list of one.  A field that has no value is `null`. A torrent added from a torrent file or from the cache has no `magnet`, `files` is `null` until the download has finished, and inside `files` both `md5` and `opensubtitles_hash` can be `null`: an `md5` is only computed for a zipped download.  #### Download States:  - \"downloading\" -> The torrent is currently downloading.  - \"uploading\" -> The torrent is currently seeding.  - \"stalled (no seeds)\" -> The torrent is trying to download, but there are no seeds connected to download from.  - \"paused\" -> The torrent is paused.  - \"completed\" -> The torrent is completely downloaded. Do not use this for download completion status.  - \"cached\" -> The torrent is cached from the server.  - \"metaDL\" -> The torrent is downloading metadata from the hoard.  - \"checkingResumeData\" -> The torrent is checking resumable data.   All other statuses are basic qBittorrent states. [Check out here for the full list](https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-4.1)#torrent-management).  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a torrent is returned only when it matches all of them. `offset` and `limit` then page through the matching torrents, so a filtered request returns at most `limit` torrents.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a torrent needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it.  - The number filters (`progress`, `download_speed`, `eta`, `size`, `seeds`, `peers`, `upload_speed` and `ratio`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns torrents with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` and `ratio` accept decimals (`progress=gte:0.5`); the other filters take whole numbers. A torrent with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 response in FastAPI's validation error format (`{\"detail\": [...]}`), not the usual response.  ### Authorization  Requires an API key using the Authorization Bearer Header.
 
 ### Example
 
@@ -747,15 +747,32 @@ $apiInstance = new TorBox\Sdk\Api\TorrentsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 56; // int | Determines the torrent requested, will return an object rather than list. Optional.
+$id = 56; // int | Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional.
 $bypassCache = false; // bool | Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
-$offset = 0; // int | Determines the offset of items to get from the database. Default is 0. Optional.
+$offset = 0; // int | Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional.
 $limit = 1000; // int | Determines the number of items to recieve per request. Default is 1000. Optional.
 $files = true; // bool | Exclude files from response. Optional
-$active = True; // bool | Shows only active downloads. Optional
+$active = True; // bool | Shows only active (true) or only inactive (false) downloads. Optional.
+$cached = True; // bool | Shows only cached (true) or only uncached (false) torrents. Optional.
+$airlocked = True; // bool | Shows only airlocked (true) or only not airlocked (false) torrents. Optional.
+$hasTags = True; // bool | Shows only torrents with at least one tag (true), or with no tags (false). Optional.
+$tag = array('tag_example'); // string[] | Shows only torrents with these tags, ignoring case. Repeat it for several tags. Optional.
+$tagMatch = 'any'; // string | How several tags match. `any` (the default) needs one of them, `all` needs every one. Optional.
+$downloadState = array('downloadState_example'); // string[] | Shows only torrents in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional.
+$progress = array('progress_example'); // string[] | Shows only torrents whose progress, from 0 to 1, passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `progress=gte:0.5&progress=lt:1`. Optional.
+$downloadSpeed = array('downloadSpeed_example'); // string[] | Shows only torrents whose download speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+$eta = array('eta_example'); // string[] | Shows only torrents whose ETA, in seconds, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons, for example `eta=gte:60&eta=lt:3600`. Optional.
+$size = array('size_example'); // string[] | Shows only torrents whose size, in bytes, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+$private = True; // bool | Shows only private (true) or only public (false) torrents. Optional.
+$seed = True; // bool | Shows only torrents set to keep seeding after they complete (true), or not (false). Optional.
+$hasMagnet = True; // bool | Shows only torrents added with a magnet link (true), or without one (false). Optional.
+$seeds = array('seeds_example'); // string[] | Shows only torrents whose number of seeds passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+$peers = array('peers_example'); // string[] | Shows only torrents whose number of peers passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+$uploadSpeed = array('uploadSpeed_example'); // string[] | Shows only torrents whose upload speed, in bytes per second, passes every comparison given. Each value is `op:number`, with a whole number. Repeat it to combine comparisons. Optional.
+$ratio = array('ratio_example'); // string[] | Shows only torrents whose ratio passes every comparison given. Each value is `op:number`. Repeat it to combine comparisons, for example `ratio=gte:1`. Optional.
 
 try {
-    $result = $apiInstance->getTorrentList($id, $bypassCache, $offset, $limit, $files, $active);
+    $result = $apiInstance->getTorrentList($id, $bypassCache, $offset, $limit, $files, $active, $cached, $airlocked, $hasTags, $tag, $tagMatch, $downloadState, $progress, $downloadSpeed, $eta, $size, $private, $seed, $hasMagnet, $seeds, $peers, $uploadSpeed, $ratio);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling TorrentsApi->getTorrentList: ', $e->getMessage(), PHP_EOL;
@@ -766,12 +783,29 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| Determines the torrent requested, will return an object rather than list. Optional. | [optional] |
+| **id** | **int**| Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional. | [optional] |
 | **bypassCache** | **bool**| Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. | [optional] [default to false] |
-| **offset** | **int**| Determines the offset of items to get from the database. Default is 0. Optional. | [optional] [default to 0] |
+| **offset** | **int**| Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional. | [optional] [default to 0] |
 | **limit** | **int**| Determines the number of items to recieve per request. Default is 1000. Optional. | [optional] [default to 1000] |
 | **files** | **bool**| Exclude files from response. Optional | [optional] [default to true] |
-| **active** | **bool**| Shows only active downloads. Optional | [optional] |
+| **active** | **bool**| Shows only active (true) or only inactive (false) downloads. Optional. | [optional] |
+| **cached** | **bool**| Shows only cached (true) or only uncached (false) torrents. Optional. | [optional] |
+| **airlocked** | **bool**| Shows only airlocked (true) or only not airlocked (false) torrents. Optional. | [optional] |
+| **hasTags** | **bool**| Shows only torrents with at least one tag (true), or with no tags (false). Optional. | [optional] |
+| **tag** | [**string[]**](../Model/string.md)| Shows only torrents with these tags, ignoring case. Repeat it for several tags. Optional. | [optional] |
+| **tagMatch** | **string**| How several tags match. &#x60;any&#x60; (the default) needs one of them, &#x60;all&#x60; needs every one. Optional. | [optional] [default to &#39;any&#39;] |
+| **downloadState** | [**string[]**](../Model/string.md)| Shows only torrents in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional. | [optional] |
+| **progress** | [**string[]**](../Model/string.md)| Shows only torrents whose progress, from 0 to 1, passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;progress&#x3D;gte:0.5&amp;progress&#x3D;lt:1&#x60;. Optional. | [optional] |
+| **downloadSpeed** | [**string[]**](../Model/string.md)| Shows only torrents whose download speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. | [optional] |
+| **eta** | [**string[]**](../Model/string.md)| Shows only torrents whose ETA, in seconds, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons, for example &#x60;eta&#x3D;gte:60&amp;eta&#x3D;lt:3600&#x60;. Optional. | [optional] |
+| **size** | [**string[]**](../Model/string.md)| Shows only torrents whose size, in bytes, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. | [optional] |
+| **private** | **bool**| Shows only private (true) or only public (false) torrents. Optional. | [optional] |
+| **seed** | **bool**| Shows only torrents set to keep seeding after they complete (true), or not (false). Optional. | [optional] |
+| **hasMagnet** | **bool**| Shows only torrents added with a magnet link (true), or without one (false). Optional. | [optional] |
+| **seeds** | [**string[]**](../Model/string.md)| Shows only torrents whose number of seeds passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. | [optional] |
+| **peers** | [**string[]**](../Model/string.md)| Shows only torrents whose number of peers passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. | [optional] |
+| **uploadSpeed** | [**string[]**](../Model/string.md)| Shows only torrents whose upload speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. | [optional] |
+| **ratio** | [**string[]**](../Model/string.md)| Shows only torrents whose ratio passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;ratio&#x3D;gte:1&#x60;. Optional. | [optional] |
 
 ### Return type
 

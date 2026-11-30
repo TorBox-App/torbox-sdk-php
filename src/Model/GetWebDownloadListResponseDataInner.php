@@ -50,7 +50,7 @@ class GetWebDownloadListResponseDataInner implements ModelInterface, ArrayAccess
      *
      * @var string
      */
-    protected static $openAPIModelName = 'GetWebDownloadListResponse_data_inner';
+    protected static $openAPIModelName = 'GetWebDownloadListResponseDataInner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -70,7 +70,7 @@ class GetWebDownloadListResponseDataInner implements ModelInterface, ArrayAccess
         'eta' => 'float',
         'progress' => 'float',
         'size' => 'int',
-        'downloadId' => 'string',
+        'downloadId' => 'int',
         'files' => '\TorBox\Sdk\Model\GetTorrentListResponseDataInnerFilesInner[]',
         'active' => 'bool',
         'cached' => 'bool',
@@ -105,7 +105,7 @@ class GetWebDownloadListResponseDataInner implements ModelInterface, ArrayAccess
         'eta' => null,
         'progress' => null,
         'size' => 'int64',
-        'downloadId' => null,
+        'downloadId' => 'int64',
         'files' => null,
         'active' => null,
         'cached' => null,
@@ -443,6 +443,9 @@ class GetWebDownloadListResponseDataInner implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -461,7 +464,7 @@ class GetWebDownloadListResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
     public function getId()
     {
@@ -471,7 +474,7 @@ class GetWebDownloadListResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return self
      */
@@ -785,7 +788,7 @@ class GetWebDownloadListResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets downloadId
      *
-     * @return string|null
+     * @return int|null
      */
     public function getDownloadId()
     {
@@ -795,7 +798,7 @@ class GetWebDownloadListResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets downloadId
      *
-     * @param string|null $downloadId downloadId
+     * @param int|null $downloadId downloadId
      *
      * @return self
      */

@@ -50,7 +50,7 @@ class GetTorrentListResponseDataInnerFilesInner implements ModelInterface, Array
      *
      * @var string
      */
-    protected static $openAPIModelName = 'GetTorrentListResponse_data_inner_files_inner';
+    protected static $openAPIModelName = 'GetTorrentListResponseDataInner_files_inner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

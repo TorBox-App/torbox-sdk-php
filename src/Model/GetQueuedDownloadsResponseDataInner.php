@@ -50,7 +50,7 @@ class GetQueuedDownloadsResponseDataInner implements ModelInterface, ArrayAccess
      *
      * @var string
      */
-    protected static $openAPIModelName = 'GetQueuedDownloadsResponse_data_inner';
+    protected static $openAPIModelName = 'GetQueuedDownloadsResponseDataInner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -331,6 +331,9 @@ class GetQueuedDownloadsResponseDataInner implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -349,7 +352,7 @@ class GetQueuedDownloadsResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
     public function getId()
     {
@@ -359,7 +362,7 @@ class GetQueuedDownloadsResponseDataInner implements ModelInterface, ArrayAccess
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return self
      */

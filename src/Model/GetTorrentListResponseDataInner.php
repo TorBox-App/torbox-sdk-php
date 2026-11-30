@@ -50,7 +50,7 @@ class GetTorrentListResponseDataInner implements ModelInterface, ArrayAccess, \J
      *
      * @var string
      */
-    protected static $openAPIModelName = 'GetTorrentListResponse_data_inner';
+    protected static $openAPIModelName = 'GetTorrentListResponseDataInner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -541,6 +541,9 @@ class GetTorrentListResponseDataInner implements ModelInterface, ArrayAccess, \J
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -559,7 +562,7 @@ class GetTorrentListResponseDataInner implements ModelInterface, ArrayAccess, \J
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
     public function getId()
     {
@@ -569,7 +572,7 @@ class GetTorrentListResponseDataInner implements ModelInterface, ArrayAccess, \J
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return self
      */

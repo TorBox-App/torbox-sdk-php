@@ -4423,21 +4423,38 @@ class TorrentsApi
      *
      * Get Torrent List
      *
-     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Optional. (optional)
+     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
-     * @param  int|null $offset Determines the offset of items to get from the database. Default is 0. Optional. (optional, default to 0)
+     * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Optional. (optional, default to 1000)
      * @param  bool|null $files Exclude files from response. Optional (optional, default to true)
-     * @param  bool|null $active Shows only active downloads. Optional (optional)
+     * @param  bool|null $active Shows only active (true) or only inactive (false) downloads. Optional. (optional)
+     * @param  bool|null $cached Shows only cached (true) or only uncached (false) torrents. Optional. (optional)
+     * @param  bool|null $airlocked Shows only airlocked (true) or only not airlocked (false) torrents. Optional. (optional)
+     * @param  bool|null $hasTags Shows only torrents with at least one tag (true), or with no tags (false). Optional. (optional)
+     * @param  string[]|null $tag Shows only torrents with these tags, ignoring case. Repeat it for several tags. Optional. (optional)
+     * @param  string|null $tagMatch How several tags match. &#x60;any&#x60; (the default) needs one of them, &#x60;all&#x60; needs every one. Optional. (optional, default to 'any')
+     * @param  string[]|null $downloadState Shows only torrents in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional. (optional)
+     * @param  string[]|null $progress Shows only torrents whose progress, from 0 to 1, passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;progress&#x3D;gte:0.5&amp;progress&#x3D;lt:1&#x60;. Optional. (optional)
+     * @param  string[]|null $downloadSpeed Shows only torrents whose download speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $eta Shows only torrents whose ETA, in seconds, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons, for example &#x60;eta&#x3D;gte:60&amp;eta&#x3D;lt:3600&#x60;. Optional. (optional)
+     * @param  string[]|null $size Shows only torrents whose size, in bytes, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  bool|null $private Shows only private (true) or only public (false) torrents. Optional. (optional)
+     * @param  bool|null $seed Shows only torrents set to keep seeding after they complete (true), or not (false). Optional. (optional)
+     * @param  bool|null $hasMagnet Shows only torrents added with a magnet link (true), or without one (false). Optional. (optional)
+     * @param  string[]|null $seeds Shows only torrents whose number of seeds passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $peers Shows only torrents whose number of peers passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $uploadSpeed Shows only torrents whose upload speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $ratio Shows only torrents whose ratio passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;ratio&#x3D;gte:1&#x60;. Optional. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTorrentList'] to see the possible values for this operation
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \TorBox\Sdk\Model\GetTorrentListResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
-    public function getTorrentList($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, string $contentType = self::contentTypes['getTorrentList'][0])
+    public function getTorrentList($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, $cached = null, $airlocked = null, $hasTags = null, $tag = null, $tagMatch = 'any', $downloadState = null, $progress = null, $downloadSpeed = null, $eta = null, $size = null, $private = null, $seed = null, $hasMagnet = null, $seeds = null, $peers = null, $uploadSpeed = null, $ratio = null, string $contentType = self::contentTypes['getTorrentList'][0])
     {
-        list($response) = $this->getTorrentListWithHttpInfo($id, $bypassCache, $offset, $limit, $files, $active, $contentType);
+        list($response) = $this->getTorrentListWithHttpInfo($id, $bypassCache, $offset, $limit, $files, $active, $cached, $airlocked, $hasTags, $tag, $tagMatch, $downloadState, $progress, $downloadSpeed, $eta, $size, $private, $seed, $hasMagnet, $seeds, $peers, $uploadSpeed, $ratio, $contentType);
         return $response;
     }
 
@@ -4446,21 +4463,38 @@ class TorrentsApi
      *
      * Get Torrent List
      *
-     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Optional. (optional)
+     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
-     * @param  int|null $offset Determines the offset of items to get from the database. Default is 0. Optional. (optional, default to 0)
+     * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Optional. (optional, default to 1000)
      * @param  bool|null $files Exclude files from response. Optional (optional, default to true)
-     * @param  bool|null $active Shows only active downloads. Optional (optional)
+     * @param  bool|null $active Shows only active (true) or only inactive (false) downloads. Optional. (optional)
+     * @param  bool|null $cached Shows only cached (true) or only uncached (false) torrents. Optional. (optional)
+     * @param  bool|null $airlocked Shows only airlocked (true) or only not airlocked (false) torrents. Optional. (optional)
+     * @param  bool|null $hasTags Shows only torrents with at least one tag (true), or with no tags (false). Optional. (optional)
+     * @param  string[]|null $tag Shows only torrents with these tags, ignoring case. Repeat it for several tags. Optional. (optional)
+     * @param  string|null $tagMatch How several tags match. &#x60;any&#x60; (the default) needs one of them, &#x60;all&#x60; needs every one. Optional. (optional, default to 'any')
+     * @param  string[]|null $downloadState Shows only torrents in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional. (optional)
+     * @param  string[]|null $progress Shows only torrents whose progress, from 0 to 1, passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;progress&#x3D;gte:0.5&amp;progress&#x3D;lt:1&#x60;. Optional. (optional)
+     * @param  string[]|null $downloadSpeed Shows only torrents whose download speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $eta Shows only torrents whose ETA, in seconds, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons, for example &#x60;eta&#x3D;gte:60&amp;eta&#x3D;lt:3600&#x60;. Optional. (optional)
+     * @param  string[]|null $size Shows only torrents whose size, in bytes, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  bool|null $private Shows only private (true) or only public (false) torrents. Optional. (optional)
+     * @param  bool|null $seed Shows only torrents set to keep seeding after they complete (true), or not (false). Optional. (optional)
+     * @param  bool|null $hasMagnet Shows only torrents added with a magnet link (true), or without one (false). Optional. (optional)
+     * @param  string[]|null $seeds Shows only torrents whose number of seeds passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $peers Shows only torrents whose number of peers passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $uploadSpeed Shows only torrents whose upload speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $ratio Shows only torrents whose ratio passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;ratio&#x3D;gte:1&#x60;. Optional. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTorrentList'] to see the possible values for this operation
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \TorBox\Sdk\Model\GetTorrentListResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getTorrentListWithHttpInfo($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, string $contentType = self::contentTypes['getTorrentList'][0])
+    public function getTorrentListWithHttpInfo($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, $cached = null, $airlocked = null, $hasTags = null, $tag = null, $tagMatch = 'any', $downloadState = null, $progress = null, $downloadSpeed = null, $eta = null, $size = null, $private = null, $seed = null, $hasMagnet = null, $seeds = null, $peers = null, $uploadSpeed = null, $ratio = null, string $contentType = self::contentTypes['getTorrentList'][0])
     {
-        $request = $this->getTorrentListRequest($id, $bypassCache, $offset, $limit, $files, $active, $contentType);
+        $request = $this->getTorrentListRequest($id, $bypassCache, $offset, $limit, $files, $active, $cached, $airlocked, $hasTags, $tag, $tagMatch, $downloadState, $progress, $downloadSpeed, $eta, $size, $private, $seed, $hasMagnet, $seeds, $peers, $uploadSpeed, $ratio, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4635,20 +4669,37 @@ class TorrentsApi
      *
      * Get Torrent List
      *
-     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Optional. (optional)
+     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
-     * @param  int|null $offset Determines the offset of items to get from the database. Default is 0. Optional. (optional, default to 0)
+     * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Optional. (optional, default to 1000)
      * @param  bool|null $files Exclude files from response. Optional (optional, default to true)
-     * @param  bool|null $active Shows only active downloads. Optional (optional)
+     * @param  bool|null $active Shows only active (true) or only inactive (false) downloads. Optional. (optional)
+     * @param  bool|null $cached Shows only cached (true) or only uncached (false) torrents. Optional. (optional)
+     * @param  bool|null $airlocked Shows only airlocked (true) or only not airlocked (false) torrents. Optional. (optional)
+     * @param  bool|null $hasTags Shows only torrents with at least one tag (true), or with no tags (false). Optional. (optional)
+     * @param  string[]|null $tag Shows only torrents with these tags, ignoring case. Repeat it for several tags. Optional. (optional)
+     * @param  string|null $tagMatch How several tags match. &#x60;any&#x60; (the default) needs one of them, &#x60;all&#x60; needs every one. Optional. (optional, default to 'any')
+     * @param  string[]|null $downloadState Shows only torrents in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional. (optional)
+     * @param  string[]|null $progress Shows only torrents whose progress, from 0 to 1, passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;progress&#x3D;gte:0.5&amp;progress&#x3D;lt:1&#x60;. Optional. (optional)
+     * @param  string[]|null $downloadSpeed Shows only torrents whose download speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $eta Shows only torrents whose ETA, in seconds, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons, for example &#x60;eta&#x3D;gte:60&amp;eta&#x3D;lt:3600&#x60;. Optional. (optional)
+     * @param  string[]|null $size Shows only torrents whose size, in bytes, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  bool|null $private Shows only private (true) or only public (false) torrents. Optional. (optional)
+     * @param  bool|null $seed Shows only torrents set to keep seeding after they complete (true), or not (false). Optional. (optional)
+     * @param  bool|null $hasMagnet Shows only torrents added with a magnet link (true), or without one (false). Optional. (optional)
+     * @param  string[]|null $seeds Shows only torrents whose number of seeds passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $peers Shows only torrents whose number of peers passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $uploadSpeed Shows only torrents whose upload speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $ratio Shows only torrents whose ratio passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;ratio&#x3D;gte:1&#x60;. Optional. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTorrentList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getTorrentListAsync($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, string $contentType = self::contentTypes['getTorrentList'][0])
+    public function getTorrentListAsync($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, $cached = null, $airlocked = null, $hasTags = null, $tag = null, $tagMatch = 'any', $downloadState = null, $progress = null, $downloadSpeed = null, $eta = null, $size = null, $private = null, $seed = null, $hasMagnet = null, $seeds = null, $peers = null, $uploadSpeed = null, $ratio = null, string $contentType = self::contentTypes['getTorrentList'][0])
     {
-        return $this->getTorrentListAsyncWithHttpInfo($id, $bypassCache, $offset, $limit, $files, $active, $contentType)
+        return $this->getTorrentListAsyncWithHttpInfo($id, $bypassCache, $offset, $limit, $files, $active, $cached, $airlocked, $hasTags, $tag, $tagMatch, $downloadState, $progress, $downloadSpeed, $eta, $size, $private, $seed, $hasMagnet, $seeds, $peers, $uploadSpeed, $ratio, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4661,21 +4712,38 @@ class TorrentsApi
      *
      * Get Torrent List
      *
-     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Optional. (optional)
+     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
-     * @param  int|null $offset Determines the offset of items to get from the database. Default is 0. Optional. (optional, default to 0)
+     * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Optional. (optional, default to 1000)
      * @param  bool|null $files Exclude files from response. Optional (optional, default to true)
-     * @param  bool|null $active Shows only active downloads. Optional (optional)
+     * @param  bool|null $active Shows only active (true) or only inactive (false) downloads. Optional. (optional)
+     * @param  bool|null $cached Shows only cached (true) or only uncached (false) torrents. Optional. (optional)
+     * @param  bool|null $airlocked Shows only airlocked (true) or only not airlocked (false) torrents. Optional. (optional)
+     * @param  bool|null $hasTags Shows only torrents with at least one tag (true), or with no tags (false). Optional. (optional)
+     * @param  string[]|null $tag Shows only torrents with these tags, ignoring case. Repeat it for several tags. Optional. (optional)
+     * @param  string|null $tagMatch How several tags match. &#x60;any&#x60; (the default) needs one of them, &#x60;all&#x60; needs every one. Optional. (optional, default to 'any')
+     * @param  string[]|null $downloadState Shows only torrents in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional. (optional)
+     * @param  string[]|null $progress Shows only torrents whose progress, from 0 to 1, passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;progress&#x3D;gte:0.5&amp;progress&#x3D;lt:1&#x60;. Optional. (optional)
+     * @param  string[]|null $downloadSpeed Shows only torrents whose download speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $eta Shows only torrents whose ETA, in seconds, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons, for example &#x60;eta&#x3D;gte:60&amp;eta&#x3D;lt:3600&#x60;. Optional. (optional)
+     * @param  string[]|null $size Shows only torrents whose size, in bytes, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  bool|null $private Shows only private (true) or only public (false) torrents. Optional. (optional)
+     * @param  bool|null $seed Shows only torrents set to keep seeding after they complete (true), or not (false). Optional. (optional)
+     * @param  bool|null $hasMagnet Shows only torrents added with a magnet link (true), or without one (false). Optional. (optional)
+     * @param  string[]|null $seeds Shows only torrents whose number of seeds passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $peers Shows only torrents whose number of peers passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $uploadSpeed Shows only torrents whose upload speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $ratio Shows only torrents whose ratio passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;ratio&#x3D;gte:1&#x60;. Optional. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTorrentList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getTorrentListAsyncWithHttpInfo($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, string $contentType = self::contentTypes['getTorrentList'][0])
+    public function getTorrentListAsyncWithHttpInfo($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, $cached = null, $airlocked = null, $hasTags = null, $tag = null, $tagMatch = 'any', $downloadState = null, $progress = null, $downloadSpeed = null, $eta = null, $size = null, $private = null, $seed = null, $hasMagnet = null, $seeds = null, $peers = null, $uploadSpeed = null, $ratio = null, string $contentType = self::contentTypes['getTorrentList'][0])
     {
         $returnType = '\TorBox\Sdk\Model\GetTorrentListResponse';
-        $request = $this->getTorrentListRequest($id, $bypassCache, $offset, $limit, $files, $active, $contentType);
+        $request = $this->getTorrentListRequest($id, $bypassCache, $offset, $limit, $files, $active, $cached, $airlocked, $hasTags, $tag, $tagMatch, $downloadState, $progress, $downloadSpeed, $eta, $size, $private, $seed, $hasMagnet, $seeds, $peers, $uploadSpeed, $ratio, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4724,19 +4792,53 @@ class TorrentsApi
     /**
      * Create request for operation 'getTorrentList'
      *
-     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Optional. (optional)
+     * @param  int|null $id Determines the torrent requested, will return an object rather than list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
-     * @param  int|null $offset Determines the offset of items to get from the database. Default is 0. Optional. (optional, default to 0)
+     * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching torrents. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Optional. (optional, default to 1000)
      * @param  bool|null $files Exclude files from response. Optional (optional, default to true)
-     * @param  bool|null $active Shows only active downloads. Optional (optional)
+     * @param  bool|null $active Shows only active (true) or only inactive (false) downloads. Optional. (optional)
+     * @param  bool|null $cached Shows only cached (true) or only uncached (false) torrents. Optional. (optional)
+     * @param  bool|null $airlocked Shows only airlocked (true) or only not airlocked (false) torrents. Optional. (optional)
+     * @param  bool|null $hasTags Shows only torrents with at least one tag (true), or with no tags (false). Optional. (optional)
+     * @param  string[]|null $tag Shows only torrents with these tags, ignoring case. Repeat it for several tags. Optional. (optional)
+     * @param  string|null $tagMatch How several tags match. &#x60;any&#x60; (the default) needs one of them, &#x60;all&#x60; needs every one. Optional. (optional, default to 'any')
+     * @param  string[]|null $downloadState Shows only torrents in one of these download states. Exact match, ignoring case. Repeat it for several states. Optional. (optional)
+     * @param  string[]|null $progress Shows only torrents whose progress, from 0 to 1, passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;progress&#x3D;gte:0.5&amp;progress&#x3D;lt:1&#x60;. Optional. (optional)
+     * @param  string[]|null $downloadSpeed Shows only torrents whose download speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $eta Shows only torrents whose ETA, in seconds, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons, for example &#x60;eta&#x3D;gte:60&amp;eta&#x3D;lt:3600&#x60;. Optional. (optional)
+     * @param  string[]|null $size Shows only torrents whose size, in bytes, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  bool|null $private Shows only private (true) or only public (false) torrents. Optional. (optional)
+     * @param  bool|null $seed Shows only torrents set to keep seeding after they complete (true), or not (false). Optional. (optional)
+     * @param  bool|null $hasMagnet Shows only torrents added with a magnet link (true), or without one (false). Optional. (optional)
+     * @param  string[]|null $seeds Shows only torrents whose number of seeds passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $peers Shows only torrents whose number of peers passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $uploadSpeed Shows only torrents whose upload speed, in bytes per second, passes every comparison given. Each value is &#x60;op:number&#x60;, with a whole number. Repeat it to combine comparisons. Optional. (optional)
+     * @param  string[]|null $ratio Shows only torrents whose ratio passes every comparison given. Each value is &#x60;op:number&#x60;. Repeat it to combine comparisons, for example &#x60;ratio&#x3D;gte:1&#x60;. Optional. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTorrentList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getTorrentListRequest($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, string $contentType = self::contentTypes['getTorrentList'][0])
+    public function getTorrentListRequest($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, $cached = null, $airlocked = null, $hasTags = null, $tag = null, $tagMatch = 'any', $downloadState = null, $progress = null, $downloadSpeed = null, $eta = null, $size = null, $private = null, $seed = null, $hasMagnet = null, $seeds = null, $peers = null, $uploadSpeed = null, $ratio = null, string $contentType = self::contentTypes['getTorrentList'][0])
     {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -4802,6 +4904,159 @@ class TorrentsApi
             $active,
             'active', // param base name
             'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $cached,
+            'cached', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $airlocked,
+            'airlocked', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hasTags,
+            'has_tags', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tag,
+            'tag', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $tagMatch,
+            'tag_match', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $downloadState,
+            'download_state', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $progress,
+            'progress', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $downloadSpeed,
+            'download_speed', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $eta,
+            'eta', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $size,
+            'size', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $private,
+            'private', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $seed,
+            'seed', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $hasMagnet,
+            'has_magnet', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $seeds,
+            'seeds', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $peers,
+            'peers', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $uploadSpeed,
+            'upload_speed', // param base name
+            'array', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $ratio,
+            'ratio', // param base name
+            'array', // openApiType
             'form', // style
             true, // explode
             false // required

@@ -50,7 +50,7 @@ class GetUserRssFeedsResponseDataInner implements ModelInterface, ArrayAccess, \
      *
      * @var string
      */
-    protected static $openAPIModelName = 'GetUserRssFeedsResponse_data_inner';
+    protected static $openAPIModelName = 'GetUserRssFeedsResponseDataInner';
 
     /**
      * Array of property to type mappings. Used for (de)serialization
@@ -387,6 +387,9 @@ class GetUserRssFeedsResponseDataInner implements ModelInterface, ArrayAccess, \
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -405,7 +408,7 @@ class GetUserRssFeedsResponseDataInner implements ModelInterface, ArrayAccess, \
     /**
      * Gets id
      *
-     * @return int|null
+     * @return int
      */
     public function getId()
     {
@@ -415,7 +418,7 @@ class GetUserRssFeedsResponseDataInner implements ModelInterface, ArrayAccess, \
     /**
      * Sets id
      *
-     * @param int|null $id id
+     * @param int $id id
      *
      * @return self
      */

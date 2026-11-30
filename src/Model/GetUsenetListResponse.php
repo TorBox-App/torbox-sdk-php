@@ -61,7 +61,7 @@ class GetUsenetListResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'success' => 'bool',
         'error' => 'string',
         'detail' => 'string',
-        'data' => '\TorBox\Sdk\Model\GetUsenetListResponseDataInner[]'
+        'data' => 'mixed'
     ];
 
     /**
@@ -87,7 +87,7 @@ class GetUsenetListResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'success' => false,
         'error' => false,
         'detail' => false,
-        'data' => false
+        'data' => true
     ];
 
     /**
@@ -401,7 +401,7 @@ class GetUsenetListResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets data
      *
-     * @return \TorBox\Sdk\Model\GetUsenetListResponseDataInner[]|null
+     * @return mixed|null
      */
     public function getData()
     {
@@ -411,14 +411,21 @@ class GetUsenetListResponse implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets data
      *
-     * @param \TorBox\Sdk\Model\GetUsenetListResponseDataInner[]|null $data data
+     * @param mixed|null $data data
      *
      * @return self
      */
     public function setData($data)
     {
         if (is_null($data)) {
-            throw new \InvalidArgumentException('non-nullable data cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'data');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('data', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['data'] = $data;
 
