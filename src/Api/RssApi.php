@@ -148,7 +148,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\AddRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\AddRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function addRssFeed($addRss, string $contentType = self::contentTypes['addRssFeed'][0])
     {
@@ -166,7 +166,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\AddRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\AddRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function addRssFeedWithHttpInfo($addRss, string $contentType = self::contentTypes['addRssFeed'][0])
     {
@@ -235,7 +235,7 @@ class RssApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -332,7 +332,7 @@ class RssApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -562,7 +562,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\ControlRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\ControlRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function controlRssFeed($controlRss, string $contentType = self::contentTypes['controlRssFeed'][0])
     {
@@ -580,7 +580,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\ControlRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\ControlRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function controlRssFeedWithHttpInfo($controlRss, string $contentType = self::contentTypes['controlRssFeed'][0])
     {
@@ -643,7 +643,7 @@ class RssApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -732,7 +732,7 @@ class RssApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -962,7 +962,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\EditRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\EditRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function editRssFeed($modifyRss, string $contentType = self::contentTypes['editRssFeed'][0])
     {
@@ -980,7 +980,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\EditRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\EditRssFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function editRssFeedWithHttpInfo($modifyRss, string $contentType = self::contentTypes['editRssFeed'][0])
     {
@@ -1043,7 +1043,7 @@ class RssApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -1132,7 +1132,7 @@ class RssApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1362,7 +1362,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetRssFeedItemsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetRssFeedItemsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getRssFeedItems($rssFeedId, string $contentType = self::contentTypes['getRssFeedItems'][0])
     {
@@ -1380,7 +1380,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetRssFeedItemsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetRssFeedItemsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getRssFeedItemsWithHttpInfo($rssFeedId, string $contentType = self::contentTypes['getRssFeedItems'][0])
     {
@@ -1437,7 +1437,7 @@ class RssApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -1518,7 +1518,7 @@ class RssApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1746,7 +1746,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetUserRssFeedsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetUserRssFeedsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getUserRssFeeds($id = null, string $contentType = self::contentTypes['getUserRssFeeds'][0])
     {
@@ -1764,7 +1764,7 @@ class RssApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetUserRssFeedsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetUserRssFeedsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getUserRssFeedsWithHttpInfo($id = null, string $contentType = self::contentTypes['getUserRssFeeds'][0])
     {
@@ -1821,7 +1821,7 @@ class RssApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -1902,7 +1902,7 @@ class RssApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
