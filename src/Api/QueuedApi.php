@@ -139,7 +139,7 @@ class QueuedApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\ControlQueuedDownloadsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\ControlQueuedDownloadsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function controlQueuedDownloads($controlQueuedDownload, string $contentType = self::contentTypes['controlQueuedDownloads'][0])
     {
@@ -157,7 +157,7 @@ class QueuedApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\ControlQueuedDownloadsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\ControlQueuedDownloadsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function controlQueuedDownloadsWithHttpInfo($controlQueuedDownload, string $contentType = self::contentTypes['controlQueuedDownloads'][0])
     {
@@ -220,7 +220,7 @@ class QueuedApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\ApiError',
+                        '\TorBox\Sdk\Model\HTTPValidationError',
                         $request,
                         $response,
                     );
@@ -309,7 +309,7 @@ class QueuedApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\ApiError',
+                        '\TorBox\Sdk\Model\HTTPValidationError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -543,7 +543,7 @@ class QueuedApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetQueuedDownloadsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetQueuedDownloadsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getQueuedDownloads($id = null, $type = 'torrent', $bypassCache = false, $offset = 0, $limit = 1000, string $contentType = self::contentTypes['getQueuedDownloads'][0])
     {
@@ -565,7 +565,7 @@ class QueuedApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetQueuedDownloadsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetQueuedDownloadsResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getQueuedDownloadsWithHttpInfo($id = null, $type = 'torrent', $bypassCache = false, $offset = 0, $limit = 1000, string $contentType = self::contentTypes['getQueuedDownloads'][0])
     {
@@ -622,7 +622,7 @@ class QueuedApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\ApiError',
+                        '\TorBox\Sdk\Model\HTTPValidationError',
                         $request,
                         $response,
                     );
@@ -703,7 +703,7 @@ class QueuedApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\ApiError',
+                        '\TorBox\Sdk\Model\HTTPValidationError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

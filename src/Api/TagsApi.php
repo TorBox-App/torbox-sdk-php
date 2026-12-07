@@ -142,7 +142,7 @@ class TagsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\ControlTagResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\ControlTagResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function controlTag($controlTag, string $contentType = self::contentTypes['controlTag'][0])
     {
@@ -160,7 +160,7 @@ class TagsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\ControlTagResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\ControlTagResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function controlTagWithHttpInfo($controlTag, string $contentType = self::contentTypes['controlTag'][0])
     {
@@ -223,7 +223,7 @@ class TagsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\ApiError',
+                        '\TorBox\Sdk\Model\HTTPValidationError',
                         $request,
                         $response,
                     );
@@ -312,7 +312,7 @@ class TagsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\ApiError',
+                        '\TorBox\Sdk\Model\HTTPValidationError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -542,7 +542,7 @@ class TagsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\EditTagResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\EditTagResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function editTag($editTag, string $contentType = self::contentTypes['editTag'][0])
     {
@@ -560,7 +560,7 @@ class TagsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\EditTagResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\EditTagResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function editTagWithHttpInfo($editTag, string $contentType = self::contentTypes['editTag'][0])
     {
@@ -629,7 +629,7 @@ class TagsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\ApiError',
+                        '\TorBox\Sdk\Model\HTTPValidationError',
                         $request,
                         $response,
                     );
@@ -726,7 +726,7 @@ class TagsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\ApiError',
+                        '\TorBox\Sdk\Model\HTTPValidationError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

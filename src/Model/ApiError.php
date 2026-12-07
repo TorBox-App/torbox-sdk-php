@@ -415,7 +415,7 @@ class ApiError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets data
      *
-     * @param mixed|null $data Extra data for some errors, usually null. For `VALIDATION_ERROR` it is the list of problems, each with `loc`, `msg` and `type`.
+     * @param mixed|null $data Extra data for some errors, usually null.
      *
      * @return self
      */
