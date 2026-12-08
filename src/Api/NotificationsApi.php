@@ -497,7 +497,7 @@ class NotificationsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\ClearSingleNotificationResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\ClearSingleNotificationResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function clearSingleNotification($id, string $contentType = self::contentTypes['clearSingleNotification'][0])
     {
@@ -515,7 +515,7 @@ class NotificationsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\ClearSingleNotificationResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\ClearSingleNotificationResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function clearSingleNotificationWithHttpInfo($id, string $contentType = self::contentTypes['clearSingleNotification'][0])
     {
@@ -572,7 +572,7 @@ class NotificationsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -653,7 +653,7 @@ class NotificationsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -880,7 +880,7 @@ class NotificationsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetNotificationFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetNotificationFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getNotificationFeed($bypassCache = false, string $contentType = self::contentTypes['getNotificationFeed'][0])
     {
@@ -898,7 +898,7 @@ class NotificationsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetNotificationFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetNotificationFeedResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getNotificationFeedWithHttpInfo($bypassCache = false, string $contentType = self::contentTypes['getNotificationFeed'][0])
     {
@@ -955,7 +955,7 @@ class NotificationsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -1036,7 +1036,7 @@ class NotificationsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1258,7 +1258,7 @@ class NotificationsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getRssNotificationFeed($token, string $contentType = self::contentTypes['getRssNotificationFeed'][0])
     {
@@ -1276,7 +1276,7 @@ class NotificationsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getRssNotificationFeedWithHttpInfo($token, string $contentType = self::contentTypes['getRssNotificationFeed'][0])
     {
@@ -1333,7 +1333,7 @@ class NotificationsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -1414,7 +1414,7 @@ class NotificationsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

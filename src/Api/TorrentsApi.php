@@ -187,7 +187,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\AsyncCreateTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\AsyncCreateTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function asyncCreateTorrent($file = null, $magnet = null, $seed = null, $allowZip = true, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['asyncCreateTorrent'][0])
     {
@@ -211,7 +211,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\AsyncCreateTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\AsyncCreateTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function asyncCreateTorrentWithHttpInfo($file = null, $magnet = null, $seed = null, $allowZip = true, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['asyncCreateTorrent'][0])
     {
@@ -274,7 +274,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -363,7 +363,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -666,6 +666,14 @@ class TorrentsApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -683,6 +691,14 @@ class TorrentsApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TorBox\Sdk\Model\ApiError',
@@ -860,7 +876,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\ControlTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\ControlTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function controlTorrent($controlTorrent, string $contentType = self::contentTypes['controlTorrent'][0])
     {
@@ -878,7 +894,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\ControlTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\ControlTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function controlTorrentWithHttpInfo($controlTorrent, string $contentType = self::contentTypes['controlTorrent'][0])
     {
@@ -947,7 +963,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -1044,7 +1060,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1280,7 +1296,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\CreateTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\CreateTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function createTorrent($file = null, $magnet = null, $seed = null, $allowZip = true, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['createTorrent'][0])
     {
@@ -1304,7 +1320,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\CreateTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\CreateTorrentResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function createTorrentWithHttpInfo($file = null, $magnet = null, $seed = null, $allowZip = true, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['createTorrent'][0])
     {
@@ -1367,7 +1383,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -1456,7 +1472,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1709,7 +1725,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\EditTorrentItemResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\EditTorrentItemResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function editTorrentItem($editTorrent, string $contentType = self::contentTypes['editTorrentItem'][0])
     {
@@ -1727,7 +1743,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\EditTorrentItemResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\EditTorrentItemResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function editTorrentItemWithHttpInfo($editTorrent, string $contentType = self::contentTypes['editTorrentItem'][0])
     {
@@ -1796,7 +1812,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -1893,7 +1909,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2124,7 +2140,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\ExportTorrentDataResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\ExportTorrentDataResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function exportTorrentData($torrentId, $type, string $contentType = self::contentTypes['exportTorrentData'][0])
     {
@@ -2143,7 +2159,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\ExportTorrentDataResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\ExportTorrentDataResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function exportTorrentDataWithHttpInfo($torrentId, $type, string $contentType = self::contentTypes['exportTorrentData'][0])
     {
@@ -2206,7 +2222,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -2295,7 +2311,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2592,6 +2608,14 @@ class TorrentsApi
             return [null, $statusCode, $response->getHeaders()];
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -2609,6 +2633,14 @@ class TorrentsApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TorBox\Sdk\Model\ApiError',
@@ -2789,7 +2821,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetTorrentCachedAvailabilityResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetTorrentCachedAvailabilityResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getTorrentCachedAvailability($hash = null, $format = 'object', $listFiles = false, $checkCached = null, string $contentType = self::contentTypes['getTorrentCachedAvailability'][0])
     {
@@ -2810,7 +2842,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetTorrentCachedAvailabilityResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetTorrentCachedAvailabilityResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTorrentCachedAvailabilityWithHttpInfo($hash = null, $format = 'object', $listFiles = false, $checkCached = null, string $contentType = self::contentTypes['getTorrentCachedAvailability'][0])
     {
@@ -2873,7 +2905,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -2962,7 +2994,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3228,7 +3260,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetTorrentCachedAvailabilityBatchResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetTorrentCachedAvailabilityBatchResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getTorrentCachedAvailabilityBatch($hash = null, $format = 'object', $listFiles = false, $checkCached = null, string $contentType = self::contentTypes['getTorrentCachedAvailabilityBatch'][0])
     {
@@ -3249,7 +3281,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetTorrentCachedAvailabilityBatchResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetTorrentCachedAvailabilityBatchResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTorrentCachedAvailabilityBatchWithHttpInfo($hash = null, $format = 'object', $listFiles = false, $checkCached = null, string $contentType = self::contentTypes['getTorrentCachedAvailabilityBatch'][0])
     {
@@ -3312,7 +3344,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -3401,7 +3433,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3666,7 +3698,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetTorrentInfoResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetTorrentInfoResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getTorrentInfo($hash, $timeout = 30, $useCacheLookup = false, string $contentType = self::contentTypes['getTorrentInfo'][0])
     {
@@ -3686,7 +3718,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetTorrentInfoResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetTorrentInfoResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTorrentInfoWithHttpInfo($hash, $timeout = 30, $useCacheLookup = false, string $contentType = self::contentTypes['getTorrentInfo'][0])
     {
@@ -3737,7 +3769,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -3804,7 +3836,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4051,7 +4083,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetTorrentInfoFromFileResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetTorrentInfoFromFileResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getTorrentInfoFromFile($timeout = 10, $hash = null, $magnet = null, $file = null, $useCacheLookup = false, $peersOnly = false, string $contentType = self::contentTypes['getTorrentInfoFromFile'][0])
     {
@@ -4074,7 +4106,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetTorrentInfoFromFileResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetTorrentInfoFromFileResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTorrentInfoFromFileWithHttpInfo($timeout = 10, $hash = null, $magnet = null, $file = null, $useCacheLookup = false, $peersOnly = false, string $contentType = self::contentTypes['getTorrentInfoFromFile'][0])
     {
@@ -4125,7 +4157,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -4192,7 +4224,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4450,7 +4482,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetTorrentListResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetTorrentListResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getTorrentList($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, $cached = null, $airlocked = null, $hasTags = null, $tag = null, $tagMatch = 'any', $downloadState = null, $progress = null, $downloadSpeed = null, $eta = null, $size = null, $private = null, $seed = null, $hasMagnet = null, $seeds = null, $peers = null, $uploadSpeed = null, $ratio = null, string $contentType = self::contentTypes['getTorrentList'][0])
     {
@@ -4490,7 +4522,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetTorrentListResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetTorrentListResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getTorrentListWithHttpInfo($id = null, $bypassCache = false, $offset = 0, $limit = 1000, $files = true, $active = null, $cached = null, $airlocked = null, $hasTags = null, $tag = null, $tagMatch = 'any', $downloadState = null, $progress = null, $downloadSpeed = null, $eta = null, $size = null, $private = null, $seed = null, $hasMagnet = null, $seeds = null, $peers = null, $uploadSpeed = null, $ratio = null, string $contentType = self::contentTypes['getTorrentList'][0])
     {
@@ -4547,7 +4579,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -4628,7 +4660,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5136,7 +5168,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function magnetToFile($magnetToTorrent, string $contentType = self::contentTypes['magnetToFile'][0])
     {
@@ -5154,7 +5186,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function magnetToFileWithHttpInfo($magnetToTorrent, string $contentType = self::contentTypes['magnetToFile'][0])
     {
@@ -5199,7 +5231,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -5258,7 +5290,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5482,7 +5514,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\RequestTorrentDownloadLinkResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\RequestTorrentDownloadLinkResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function requestTorrentDownloadLink($token, $torrentId, $fileId = 0, $zipLink = false, $userIp = null, $redirect = false, $appendName = false, string $contentType = self::contentTypes['requestTorrentDownloadLink'][0])
     {
@@ -5506,7 +5538,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\RequestTorrentDownloadLinkResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\RequestTorrentDownloadLinkResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function requestTorrentDownloadLinkWithHttpInfo($token, $torrentId, $fileId = 0, $zipLink = false, $userIp = null, $redirect = false, $appendName = false, string $contentType = self::contentTypes['requestTorrentDownloadLink'][0])
     {
@@ -5563,7 +5595,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -5644,7 +5676,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5957,7 +5989,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\RequestTorrentDownloadLinksGetResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\RequestTorrentDownloadLinksGetResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function requestTorrentDownloadLinksGet($token, $torrentId, $fileIds = null, $userIp = null, $appendName = false, $requestDownloadBatch = null, string $contentType = self::contentTypes['requestTorrentDownloadLinksGet'][0])
     {
@@ -5980,7 +6012,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\RequestTorrentDownloadLinksGetResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\RequestTorrentDownloadLinksGetResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function requestTorrentDownloadLinksGetWithHttpInfo($token, $torrentId, $fileIds = null, $userIp = null, $appendName = false, $requestDownloadBatch = null, string $contentType = self::contentTypes['requestTorrentDownloadLinksGet'][0])
     {
@@ -6031,7 +6063,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -6104,7 +6136,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6406,7 +6438,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\RequestTorrentDownloadLinksPostResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\RequestTorrentDownloadLinksPostResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function requestTorrentDownloadLinksPost($token, $torrentId, $fileIds = null, $userIp = null, $appendName = false, $requestDownloadBatch = null, string $contentType = self::contentTypes['requestTorrentDownloadLinksPost'][0])
     {
@@ -6429,7 +6461,7 @@ class TorrentsApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\RequestTorrentDownloadLinksPostResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\RequestTorrentDownloadLinksPostResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function requestTorrentDownloadLinksPostWithHttpInfo($token, $torrentId, $fileIds = null, $userIp = null, $appendName = false, $requestDownloadBatch = null, string $contentType = self::contentTypes['requestTorrentDownloadLinksPost'][0])
     {
@@ -6480,7 +6512,7 @@ class TorrentsApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -6553,7 +6585,7 @@ class TorrentsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);

@@ -455,7 +455,7 @@ class GeneralApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetChangelogsJsonResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetChangelogsJsonResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getChangelogsJson($offset = 0, $limit = 10, string $contentType = self::contentTypes['getChangelogsJson'][0])
     {
@@ -474,7 +474,7 @@ class GeneralApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetChangelogsJsonResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetChangelogsJsonResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getChangelogsJsonWithHttpInfo($offset = 0, $limit = 10, string $contentType = self::contentTypes['getChangelogsJson'][0])
     {
@@ -519,7 +519,7 @@ class GeneralApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -584,7 +584,7 @@ class GeneralApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -816,7 +816,7 @@ class GeneralApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     * @return string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getChangelogsRssFeed($offset = 0, $limit = 10, string $contentType = self::contentTypes['getChangelogsRssFeed'][0])
     {
@@ -835,7 +835,7 @@ class GeneralApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of string|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getChangelogsRssFeedWithHttpInfo($offset = 0, $limit = 10, string $contentType = self::contentTypes['getChangelogsRssFeed'][0])
     {
@@ -880,7 +880,7 @@ class GeneralApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
@@ -945,7 +945,7 @@ class GeneralApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1178,7 +1178,7 @@ class GeneralApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetSpeedtestFilesResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError
+     * @return \TorBox\Sdk\Model\GetSpeedtestFilesResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
     public function getSpeedtestFiles($userIp = null, $region = 'all', $testLength = 'short', string $contentType = self::contentTypes['getSpeedtestFiles'][0])
     {
@@ -1198,7 +1198,7 @@ class GeneralApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetSpeedtestFilesResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\HTTPValidationError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetSpeedtestFilesResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
     public function getSpeedtestFilesWithHttpInfo($userIp = null, $region = 'all', $testLength = 'short', string $contentType = self::contentTypes['getSpeedtestFiles'][0])
     {
@@ -1243,11 +1243,17 @@ class GeneralApi
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $request,
                         $response,
                     );
                 case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\TorBox\Sdk\Model\ApiError',
                         $request,
@@ -1296,12 +1302,20 @@ class GeneralApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TorBox\Sdk\Model\HTTPValidationError',
+                        '\TorBox\Sdk\Model\ApiError',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
                     throw $e;
                 case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TorBox\Sdk\Model\ApiError',
@@ -1826,7 +1840,7 @@ class GeneralApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \TorBox\Sdk\Model\GetUpStatusResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|string
+     * @return \TorBox\Sdk\Model\GetUpStatusResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|string
      */
     public function getUpStatus(string $contentType = self::contentTypes['getUpStatus'][0])
     {
@@ -1843,7 +1857,7 @@ class GeneralApi
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \TorBox\Sdk\Model\GetUpStatusResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|string, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \TorBox\Sdk\Model\GetUpStatusResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|string, HTTP status code, HTTP response headers (array of strings)
      */
     public function getUpStatusWithHttpInfo(string $contentType = self::contentTypes['getUpStatus'][0])
     {
@@ -1887,6 +1901,12 @@ class GeneralApi
                         $response,
                     );
                 case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 500:
                     return $this->handleResponseWithDataType(
                         '\TorBox\Sdk\Model\ApiError',
                         $request,
@@ -1939,6 +1959,14 @@ class GeneralApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TorBox\Sdk\Model\ApiError',
