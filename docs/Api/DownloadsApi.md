@@ -7,6 +7,7 @@ All URIs are relative to https://api.torbox.app, except if the operation defines
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**getDownloadList()**](DownloadsApi.md#getDownloadList) | **GET** /v1/api/downloads/mylist | Get Download List |
+| [**reportDownload()**](DownloadsApi.md#reportDownload) | **POST** /v1/api/downloads/report | Report Download |
 | [**searchDownloads()**](DownloadsApi.md#searchDownloads) | **GET** /v1/api/downloads/search | Search Downloads |
 
 
@@ -100,6 +101,66 @@ try {
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `reportDownload()`
+
+```php
+reportDownload($downloadReportQuery): \TorBox\Sdk\Model\ReportDownloadResponse
+```
+
+Report Download
+
+### Overview  Reports one of the user's downloads to the TorBox Safety team, for example because it contains malware, is missing files or does not work. The download is named by its `id` and `type`, and must belong to the user: an ID that does not exist, or that belongs to another user, returns a 404 `ITEM_NOT_FOUND`.  A user can have one open report per download. While an earlier report of the same download by the same user is still pending, another report returns a 409 `DUPLICATE_ITEM` and nothing is saved, whatever its reason. Once the TorBox Safety team has approved or rejected that report, the download can be reported again.  ### Reasons  `reason` must be one of:  - `not_working`  - `malware`  - `copyright`  - `slow_download`  - `illicit_content`  - `missing_files`  `reason` and `type` ignore case. Any other value, or a `comment` longer than 500 characters, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: ApiKey
+$config = TorBox\Sdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new TorBox\Sdk\Api\DownloadsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$downloadReportQuery = {"id":812,"type":"torrent","reason":"malware","comment":"The archive holds an .exe file that my antivirus flags."}; // \TorBox\Sdk\Model\DownloadReportQuery
+
+try {
+    $result = $apiInstance->reportDownload($downloadReportQuery);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling DownloadsApi->reportDownload: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **downloadReportQuery** | [**\TorBox\Sdk\Model\DownloadReportQuery**](../Model/DownloadReportQuery.md)|  | |
+
+### Return type
+
+[**\TorBox\Sdk\Model\ReportDownloadResponse**](../Model/ReportDownloadResponse.md)
+
+### Authorization
+
+[ApiKey](../../README.md#ApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)

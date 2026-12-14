@@ -11,6 +11,7 @@ All URIs are relative to https://api.torbox.app, except if the operation defines
 | [**createWebDownload()**](WebDownloadsApi.md#createWebDownload) | **POST** /v1/api/webdl/createwebdownload | Create Web Download |
 | [**editWebDownloadItem()**](WebDownloadsApi.md#editWebDownloadItem) | **PUT** /v1/api/webdl/editwebdownload | Edit Web Download Item |
 | [**getHosterList()**](WebDownloadsApi.md#getHosterList) | **GET** /v1/api/webdl/hosters | Get Hoster List |
+| [**getWebDownload()**](WebDownloadsApi.md#getWebDownload) | **GET** /v1/api/webdl/myitem | Get Web Download |
 | [**getWebDownloadCachedAvailability()**](WebDownloadsApi.md#getWebDownloadCachedAvailability) | **GET** /v1/api/webdl/checkcached | Get Web Download Cached Availability |
 | [**getWebDownloadCachedAvailabilityBatch()**](WebDownloadsApi.md#getWebDownloadCachedAvailabilityBatch) | **POST** /v1/api/webdl/checkcached | Get Web Download Cached Availability Batch |
 | [**getWebDownloadList()**](WebDownloadsApi.md#getWebDownloadList) | **GET** /v1/api/webdl/mylist | Get Web Download List |
@@ -150,7 +151,7 @@ try {
 ## `createWebDownload()`
 
 ```php
-createWebDownload($link, $password, $name, $asQueued, $addOnlyIfCached): \TorBox\Sdk\Model\CreateWebDownloadResponse
+createWebDownload($link, $password, $name, $asQueued, $addOnlyIfCached, $details): \TorBox\Sdk\Model\CreateWebDownloadResponse
 ```
 
 Create Web Download
@@ -179,9 +180,10 @@ $password = 'password_example'; // string | Password to the file, if the files r
 $name = 'name_example'; // string | The name you want the torrent to be. Optional.
 $asQueued = false; // bool | Tells TorBox you want this web download.instantly queued. Optional.
 $addOnlyIfCached = false; // bool | Only adds the download if it is cached on TorBox. If not cached, it won't be added.
+$details = false; // bool | Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional.
 
 try {
-    $result = $apiInstance->createWebDownload($link, $password, $name, $asQueued, $addOnlyIfCached);
+    $result = $apiInstance->createWebDownload($link, $password, $name, $asQueued, $addOnlyIfCached, $details);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling WebDownloadsApi->createWebDownload: ', $e->getMessage(), PHP_EOL;
@@ -197,6 +199,7 @@ try {
 | **name** | **string**| The name you want the torrent to be. Optional. | [optional] |
 | **asQueued** | **bool**| Tells TorBox you want this web download.instantly queued. Optional. | [optional] [default to false] |
 | **addOnlyIfCached** | **bool**| Only adds the download if it is cached on TorBox. If not cached, it won&#39;t be added. | [optional] [default to false] |
+| **details** | **bool**| Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can&#39;t be read. Queued adds don&#39;t return it. Optional. | [optional] [default to false] |
 
 ### Return type
 
@@ -318,6 +321,70 @@ This endpoint does not need any parameter.
 ### Authorization
 
 No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getWebDownload()`
+
+```php
+getWebDownload($id, $bypassCache, $files): \TorBox\Sdk\Model\GetWebDownloadResponse
+```
+
+Get Web Download
+
+### Overview  Gets one of the user's web downloads by its id. The `data` key is that web download as an object, with the same fields as an item of _Get Web Download List_. A web download that does not exist, or that belongs to another user, answers 404 with `success` true and `data` null.  A field that has no value is `null`. The second example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Authorization  Requires an API key using the Authorization Bearer Header.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: ApiKey
+$config = TorBox\Sdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new TorBox\Sdk\Api\WebDownloadsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int | The id of the web download to get. A positive whole number. Required.
+$bypassCache = false; // bool | Allows you to bypass the cached data, and always get fresh information. Optional.
+$files = true; // bool | Whether to include the web download's files. With false, `files` and `expires_at` are left out. Default is true. Optional.
+
+try {
+    $result = $apiInstance->getWebDownload($id, $bypassCache, $files);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling WebDownloadsApi->getWebDownload: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**| The id of the web download to get. A positive whole number. Required. | |
+| **bypassCache** | **bool**| Allows you to bypass the cached data, and always get fresh information. Optional. | [optional] [default to false] |
+| **files** | **bool**| Whether to include the web download&#39;s files. With false, &#x60;files&#x60; and &#x60;expires_at&#x60; are left out. Default is true. Optional. | [optional] [default to true] |
+
+### Return type
+
+[**\TorBox\Sdk\Model\GetWebDownloadResponse**](../Model/GetWebDownloadResponse.md)
+
+### Authorization
+
+[ApiKey](../../README.md#ApiKey)
 
 ### HTTP request headers
 
@@ -468,7 +535,7 @@ getWebDownloadList($id, $bypassCache, $offset, $limit, $files, $active, $cached,
 
 Get Web Download List
 
-### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  Without an `id`, the `data` key is a list of web downloads. With an `id`, it is that one web download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header.
+### Overview  Gets the user's web download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live web downloads.  The `data` key is a list of web downloads. To get one web download by its id, use _Get Web Download_ (`/v1/api/webdl/myitem`). `id` is deprecated: it still answers that one web download as an object, not a list.  A field that has no value is `null`. The second web download of the example shows as `null` every field of a web download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a web download is returned only when it matches all of them, for example `?download_state=downloading&size=gt:1073741824`. `offset` and `limit` then page through the matching web downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` web downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a web download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `cached`, `unpacking`, `decrypting`, `validating`, `transcoding`, `processing`, `completed`, `missing`, `expired`, `reported missing`, and failures named after the hoster, such as `failed (Mediafire Download)`.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns web downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A web download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header.
 
 ### Example
 
@@ -487,7 +554,7 @@ $apiInstance = new TorBox\Sdk\Api\WebDownloadsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 56; // int | Determines the web download requested, will return an object rather than list. Filters are ignored. Optional.
+$id = 56; // int | Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional.
 $bypassCache = false; // bool | Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
 $offset = 0; // int | Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional.
 $limit = 1000; // int | Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.
@@ -516,7 +583,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| Determines the web download requested, will return an object rather than list. Filters are ignored. Optional. | [optional] |
+| **id** | **int**| Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional. | [optional] |
 | **bypassCache** | **bool**| Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. | [optional] [default to false] |
 | **offset** | **int**| Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional. | [optional] [default to 0] |
 | **limit** | **int**| Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. | [optional] [default to 1000] |

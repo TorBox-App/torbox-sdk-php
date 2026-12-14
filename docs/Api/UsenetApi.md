@@ -14,6 +14,7 @@ All URIs are relative to https://api.torbox.app, except if the operation defines
 | [**getNewsServerConnectionInformation()**](UsenetApi.md#getNewsServerConnectionInformation) | **GET** /v1/api/usenet/provider/connection | Get News Server Connection Information |
 | [**getUsenetCachedAvailability()**](UsenetApi.md#getUsenetCachedAvailability) | **GET** /v1/api/usenet/checkcached | Get Usenet Cached Availability |
 | [**getUsenetCachedAvailabilityBatch()**](UsenetApi.md#getUsenetCachedAvailabilityBatch) | **POST** /v1/api/usenet/checkcached | Get Usenet Cached Availability Batch |
+| [**getUsenetDownload()**](UsenetApi.md#getUsenetDownload) | **GET** /v1/api/usenet/myitem | Get Usenet Download |
 | [**getUsenetList()**](UsenetApi.md#getUsenetList) | **GET** /v1/api/usenet/mylist | Get Usenet List |
 | [**requestUsenetDownloadLink()**](UsenetApi.md#requestUsenetDownloadLink) | **GET** /v1/api/usenet/requestdl | Request Download Link |
 | [**requestUsenetDownloadLinksGet()**](UsenetApi.md#requestUsenetDownloadLinksGet) | **GET** /v1/api/usenet/requestdl/batch | Request Download Links - GET |
@@ -156,7 +157,7 @@ try {
 ## `createUsenetDownload()`
 
 ```php
-createUsenetDownload($link, $file, $name, $password, $postProcessing, $asQueued, $addOnlyIfCached): \TorBox\Sdk\Model\CreateUsenetDownloadResponse
+createUsenetDownload($link, $file, $name, $password, $postProcessing, $asQueued, $addOnlyIfCached, $details): \TorBox\Sdk\Model\CreateUsenetDownloadResponse
 ```
 
 Create Usenet Download
@@ -187,9 +188,10 @@ $password = 'password_example'; // string | The password to send to the Usenet c
 $postProcessing = -1; // int | The post processing option to use. Read the overview for the options. Default is -1. Optional.
 $asQueued = false; // bool | Tells TorBox you want this usenet download.instantly queued. Optional.
 $addOnlyIfCached = false; // bool | Only adds the download if it is cached on TorBox. If not cached, it won't be added.
+$details = false; // bool | Returns the usenet download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can't be read. Queued adds don't return it. Optional.
 
 try {
-    $result = $apiInstance->createUsenetDownload($link, $file, $name, $password, $postProcessing, $asQueued, $addOnlyIfCached);
+    $result = $apiInstance->createUsenetDownload($link, $file, $name, $password, $postProcessing, $asQueued, $addOnlyIfCached, $details);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling UsenetApi->createUsenetDownload: ', $e->getMessage(), PHP_EOL;
@@ -207,6 +209,7 @@ try {
 | **postProcessing** | **int**| The post processing option to use. Read the overview for the options. Default is -1. Optional. | [optional] [default to -1] |
 | **asQueued** | **bool**| Tells TorBox you want this usenet download.instantly queued. Optional. | [optional] [default to false] |
 | **addOnlyIfCached** | **bool**| Only adds the download if it is cached on TorBox. If not cached, it won&#39;t be added. | [optional] [default to false] |
+| **details** | **bool**| Returns the usenet download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can&#39;t be read. Queued adds don&#39;t return it. Optional. | [optional] [default to false] |
 
 ### Return type
 
@@ -527,15 +530,15 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `getUsenetList()`
+## `getUsenetDownload()`
 
 ```php
-getUsenetList($id, $bypassCache, $offset, $limit, $files, $active, $cached, $airlocked, $hasTags, $tag, $tagMatch, $downloadState, $progress, $downloadSpeed, $eta, $size): \TorBox\Sdk\Model\GetUsenetListResponse
+getUsenetDownload($id, $bypassCache, $files): \TorBox\Sdk\Model\GetUsenetDownloadResponse
 ```
 
-Get Usenet List
+Get Usenet Download
 
-### Overview  Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.  Without an `id`, the `data` key is a list of usenet downloads. With an `id`, it is that one usenet download as an object, not a list of one.  A field that has no value is `null`. The by id example shows as `null` every field of a usenet download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a usenet download is returned only when it matches all of them, for example `?download_state=failed&size=gt:1073741824`. `offset` and `limit` then page through the matching usenet downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` usenet downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a usenet download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `queued`, `paused`, `fetching`, `extracting`, `verifying`, `repairing`, `processing`, `completed`, `cached`, `missing`, `expired`, `reported missing`, `failed`, `failed (encrypted)`, `failed (uploading)`, and other `failed (<reason>)` states.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns usenet downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A usenet download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header.
+### Overview  Gets one of the user's usenet downloads by its id. The `data` key is that usenet download as an object, with the same fields as an item of _Get Usenet List_. A usenet download that does not exist, or that belongs to another user, answers 404 with `success` true and `data` null.  A field that has no value is `null`. The second example shows as `null` every field of a usenet download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Authorization  Requires an API key using the Authorization Bearer Header.
 
 ### Example
 
@@ -554,7 +557,71 @@ $apiInstance = new TorBox\Sdk\Api\UsenetApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 56; // int | Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional.
+$id = 56; // int | The id of the usenet download to get. A positive whole number. Required.
+$bypassCache = false; // bool | Allows you to bypass the cached data, and always get fresh information. Optional.
+$files = true; // bool | Whether to include the usenet download's files. With false, `files` and `expires_at` are left out. Default is true. Optional.
+
+try {
+    $result = $apiInstance->getUsenetDownload($id, $bypassCache, $files);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling UsenetApi->getUsenetDownload: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**| The id of the usenet download to get. A positive whole number. Required. | |
+| **bypassCache** | **bool**| Allows you to bypass the cached data, and always get fresh information. Optional. | [optional] [default to false] |
+| **files** | **bool**| Whether to include the usenet download&#39;s files. With false, &#x60;files&#x60; and &#x60;expires_at&#x60; are left out. Default is true. Optional. | [optional] [default to true] |
+
+### Return type
+
+[**\TorBox\Sdk\Model\GetUsenetDownloadResponse**](../Model/GetUsenetDownloadResponse.md)
+
+### Authorization
+
+[ApiKey](../../README.md#ApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getUsenetList()`
+
+```php
+getUsenetList($id, $bypassCache, $offset, $limit, $files, $active, $cached, $airlocked, $hasTags, $tag, $tagMatch, $downloadState, $progress, $downloadSpeed, $eta, $size): \TorBox\Sdk\Model\GetUsenetListResponse
+```
+
+Get Usenet List
+
+### Overview  Gets the user's usenet download list. This gives you the needed information to perform other usenet actions. Unlike Torrents, this information is updated on its own every 5 seconds for live usenet downloads.  The `data` key is a list of usenet downloads. To get one usenet download by its id, use _Get Usenet Download_ (`/v1/api/usenet/myitem`). `id` is deprecated: it still answers that one usenet download as an object, not a list.  A field that has no value is `null`. The second usenet download of the example shows as `null` every field of a usenet download that can be, and inside `files` both `md5` and `opensubtitles_hash` can be `null`.  ### Filtering  Every filter is optional. With none set, the list works as before. Several filters combine with AND: a usenet download is returned only when it matches all of them, for example `?download_state=failed&size=gt:1073741824`. `offset` and `limit` then page through the matching usenet downloads.  - Without filters, the list may return one more item than `limit` (`limit + 1`). With a filter set it returns at most `limit` usenet downloads.  - `tag` can be repeated (`?tag=favorite&tag=important`). With `tag_match=any`, the default, a usenet download needs at least one of the tags. With `tag_match=all` it needs every one of them. Tags are compared ignoring case.  - `download_state` can be repeated, and matches the whole state exactly, ignoring case. Give the full text, for example `failed (uploading)`: `failed` alone does not match it. Common states are `downloading`, `queued`, `paused`, `fetching`, `extracting`, `verifying`, `repairing`, `processing`, `completed`, `cached`, `missing`, `expired`, `reported missing`, `failed`, `failed (encrypted)`, `failed (uploading)`, and other `failed (<reason>)` states.  - The number filters (`progress`, `download_speed`, `eta` and `size`) take `op:number` values, where `op` is `gt` (greater than), `gte` (at least), `lt` (less than), `lte` (at most) or `eq` (equal to). Repeat a filter to combine comparisons: `?eta=gte:60&eta=lt:3600` returns usenet downloads with an ETA of at least one minute and under one hour. Every comparison must hold. `progress` accepts decimals (`progress=gte:0.5`); the other filters take whole numbers. A usenet download with no value for the field never matches. `eq` compares decimals exactly, so on `progress` it is meant for `eq:0` and `eq:1`.  - Bounds that contradict each other, such as `progress=gt:0.9&progress=lt:0.1`, return an empty list.  - Filtered results come from a cache and can be up to 300 seconds old, or 3 seconds old with `bypass_cache=true`.  - `id` ignores every filter.  - Torrent-only filters (`private`, `seed`, `has_magnet`, `seeds`, `peers`, `upload_speed`, `ratio`) do not apply here and are ignored.  - A value of the wrong type, such as `size=gt:abc`, `size=100` (no operator), `size=gt:1.5` (a decimal for a whole-number field) or `tag_match=some`, returns a 422 `VALIDATION_ERROR`, with each problem in `data`.  ### Authorization  Requires an API key using the Authorization Bearer Header.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: ApiKey
+$config = TorBox\Sdk\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new TorBox\Sdk\Api\UsenetApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int | Deprecated, use /v1/api/usenet/myitem. Returns that one usenet download as an object rather than a list. Filters are ignored. Optional.
 $bypassCache = false; // bool | Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls.
 $offset = 0; // int | Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional.
 $limit = 1000; // int | Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional.
@@ -583,7 +650,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **int**| Determines the usenet download requested, will return an object rather than list. Filters are ignored. Optional. | [optional] |
+| **id** | **int**| Deprecated, use /v1/api/usenet/myitem. Returns that one usenet download as an object rather than a list. Filters are ignored. Optional. | [optional] |
 | **bypassCache** | **bool**| Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. | [optional] [default to false] |
 | **offset** | **int**| Determines the offset of items to get from the database. With filters, it skips that many matching usenet downloads. Default is 0. Optional. | [optional] [default to 0] |
 | **limit** | **int**| Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. | [optional] [default to 1000] |

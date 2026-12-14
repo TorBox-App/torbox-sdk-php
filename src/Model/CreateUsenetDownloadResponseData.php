@@ -60,7 +60,8 @@ class CreateUsenetDownloadResponseData implements ModelInterface, ArrayAccess, \
     protected static $openAPITypes = [
         'hash' => 'string',
         'usenetdownloadId' => 'int',
-        'authId' => 'string'
+        'authId' => 'string',
+        'details' => '\TorBox\Sdk\Model\CreateUsenetDownloadResponseDataDetails'
     ];
 
     /**
@@ -73,7 +74,8 @@ class CreateUsenetDownloadResponseData implements ModelInterface, ArrayAccess, \
     protected static $openAPIFormats = [
         'hash' => null,
         'usenetdownloadId' => 'int64',
-        'authId' => null
+        'authId' => null,
+        'details' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class CreateUsenetDownloadResponseData implements ModelInterface, ArrayAccess, \
     protected static array $openAPINullables = [
         'hash' => false,
         'usenetdownloadId' => false,
-        'authId' => false
+        'authId' => false,
+        'details' => false
     ];
 
     /**
@@ -175,7 +178,8 @@ class CreateUsenetDownloadResponseData implements ModelInterface, ArrayAccess, \
     protected static $attributeMap = [
         'hash' => 'hash',
         'usenetdownloadId' => 'usenetdownload_id',
-        'authId' => 'auth_id'
+        'authId' => 'auth_id',
+        'details' => 'details'
     ];
 
     /**
@@ -186,7 +190,8 @@ class CreateUsenetDownloadResponseData implements ModelInterface, ArrayAccess, \
     protected static $setters = [
         'hash' => 'setHash',
         'usenetdownloadId' => 'setUsenetdownloadId',
-        'authId' => 'setAuthId'
+        'authId' => 'setAuthId',
+        'details' => 'setDetails'
     ];
 
     /**
@@ -197,7 +202,8 @@ class CreateUsenetDownloadResponseData implements ModelInterface, ArrayAccess, \
     protected static $getters = [
         'hash' => 'getHash',
         'usenetdownloadId' => 'getUsenetdownloadId',
-        'authId' => 'getAuthId'
+        'authId' => 'getAuthId',
+        'details' => 'getDetails'
     ];
 
     /**
@@ -260,6 +266,7 @@ class CreateUsenetDownloadResponseData implements ModelInterface, ArrayAccess, \
         $this->setIfExists('hash', $data ?? [], null);
         $this->setIfExists('usenetdownloadId', $data ?? [], null);
         $this->setIfExists('authId', $data ?? [], null);
+        $this->setIfExists('details', $data ?? [], null);
     }
 
     /**
@@ -381,6 +388,33 @@ class CreateUsenetDownloadResponseData implements ModelInterface, ArrayAccess, \
             throw new \InvalidArgumentException('non-nullable authId cannot be null');
         }
         $this->container['authId'] = $authId;
+
+        return $this;
+    }
+
+    /**
+     * Gets details
+     *
+     * @return \TorBox\Sdk\Model\CreateUsenetDownloadResponseDataDetails|null
+     */
+    public function getDetails()
+    {
+        return $this->container['details'];
+    }
+
+    /**
+     * Sets details
+     *
+     * @param \TorBox\Sdk\Model\CreateUsenetDownloadResponseDataDetails|null $details details
+     *
+     * @return self
+     */
+    public function setDetails($details)
+    {
+        if (is_null($details)) {
+            throw new \InvalidArgumentException('non-nullable details cannot be null');
+        }
+        $this->container['details'] = $details;
 
         return $this;
     }

@@ -62,7 +62,8 @@ class CreateWebDownloadResponseData implements ModelInterface, ArrayAccess, \Jso
         'webdownloadId' => 'int',
         'authId' => 'string',
         'jdownloaderId' => 'mixed',
-        'linkList' => 'string[]'
+        'linkList' => 'string[]',
+        'details' => '\TorBox\Sdk\Model\CreateWebDownloadResponseDataDetails'
     ];
 
     /**
@@ -77,7 +78,8 @@ class CreateWebDownloadResponseData implements ModelInterface, ArrayAccess, \Jso
         'webdownloadId' => 'int64',
         'authId' => null,
         'jdownloaderId' => null,
-        'linkList' => null
+        'linkList' => null,
+        'details' => null
     ];
 
     /**
@@ -90,7 +92,8 @@ class CreateWebDownloadResponseData implements ModelInterface, ArrayAccess, \Jso
         'webdownloadId' => false,
         'authId' => false,
         'jdownloaderId' => true,
-        'linkList' => false
+        'linkList' => false,
+        'details' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class CreateWebDownloadResponseData implements ModelInterface, ArrayAccess, \Jso
         'webdownloadId' => 'webdownload_id',
         'authId' => 'auth_id',
         'jdownloaderId' => 'jdownloader_id',
-        'linkList' => 'link_list'
+        'linkList' => 'link_list',
+        'details' => 'details'
     ];
 
     /**
@@ -196,7 +200,8 @@ class CreateWebDownloadResponseData implements ModelInterface, ArrayAccess, \Jso
         'webdownloadId' => 'setWebdownloadId',
         'authId' => 'setAuthId',
         'jdownloaderId' => 'setJdownloaderId',
-        'linkList' => 'setLinkList'
+        'linkList' => 'setLinkList',
+        'details' => 'setDetails'
     ];
 
     /**
@@ -209,7 +214,8 @@ class CreateWebDownloadResponseData implements ModelInterface, ArrayAccess, \Jso
         'webdownloadId' => 'getWebdownloadId',
         'authId' => 'getAuthId',
         'jdownloaderId' => 'getJdownloaderId',
-        'linkList' => 'getLinkList'
+        'linkList' => 'getLinkList',
+        'details' => 'getDetails'
     ];
 
     /**
@@ -274,6 +280,7 @@ class CreateWebDownloadResponseData implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('authId', $data ?? [], null);
         $this->setIfExists('jdownloaderId', $data ?? [], null);
         $this->setIfExists('linkList', $data ?? [], null);
+        $this->setIfExists('details', $data ?? [], null);
     }
 
     /**
@@ -456,6 +463,33 @@ class CreateWebDownloadResponseData implements ModelInterface, ArrayAccess, \Jso
             throw new \InvalidArgumentException('non-nullable linkList cannot be null');
         }
         $this->container['linkList'] = $linkList;
+
+        return $this;
+    }
+
+    /**
+     * Gets details
+     *
+     * @return \TorBox\Sdk\Model\CreateWebDownloadResponseDataDetails|null
+     */
+    public function getDetails()
+    {
+        return $this->container['details'];
+    }
+
+    /**
+     * Sets details
+     *
+     * @param \TorBox\Sdk\Model\CreateWebDownloadResponseDataDetails|null $details details
+     *
+     * @return self
+     */
+    public function setDetails($details)
+    {
+        if (is_null($details)) {
+            throw new \InvalidArgumentException('non-nullable details cannot be null');
+        }
+        $this->container['details'] = $details;
 
         return $this;
     }

@@ -90,6 +90,9 @@ class WebDownloadsApi
         'getHosterList' => [
             'application/json',
         ],
+        'getWebDownload' => [
+            'application/json',
+        ],
         'getWebDownloadCachedAvailability' => [
             'application/json',
         ],
@@ -992,15 +995,16 @@ class WebDownloadsApi
      * @param  string|null $name The name you want the torrent to be. Optional. (optional)
      * @param  bool|null $asQueued Tells TorBox you want this web download.instantly queued. Optional. (optional, default to false)
      * @param  bool|null $addOnlyIfCached Only adds the download if it is cached on TorBox. If not cached, it won&#39;t be added. (optional, default to false)
+     * @param  bool|null $details Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can&#39;t be read. Queued adds don&#39;t return it. Optional. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWebDownload'] to see the possible values for this operation
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \TorBox\Sdk\Model\CreateWebDownloadResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
      */
-    public function createWebDownload($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['createWebDownload'][0])
+    public function createWebDownload($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, $details = false, string $contentType = self::contentTypes['createWebDownload'][0])
     {
-        list($response) = $this->createWebDownloadWithHttpInfo($link, $password, $name, $asQueued, $addOnlyIfCached, $contentType);
+        list($response) = $this->createWebDownloadWithHttpInfo($link, $password, $name, $asQueued, $addOnlyIfCached, $details, $contentType);
         return $response;
     }
 
@@ -1014,15 +1018,16 @@ class WebDownloadsApi
      * @param  string|null $name The name you want the torrent to be. Optional. (optional)
      * @param  bool|null $asQueued Tells TorBox you want this web download.instantly queued. Optional. (optional, default to false)
      * @param  bool|null $addOnlyIfCached Only adds the download if it is cached on TorBox. If not cached, it won&#39;t be added. (optional, default to false)
+     * @param  bool|null $details Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can&#39;t be read. Queued adds don&#39;t return it. Optional. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWebDownload'] to see the possible values for this operation
      *
      * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \TorBox\Sdk\Model\CreateWebDownloadResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createWebDownloadWithHttpInfo($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['createWebDownload'][0])
+    public function createWebDownloadWithHttpInfo($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, $details = false, string $contentType = self::contentTypes['createWebDownload'][0])
     {
-        $request = $this->createWebDownloadRequest($link, $password, $name, $asQueued, $addOnlyIfCached, $contentType);
+        $request = $this->createWebDownloadRequest($link, $password, $name, $asQueued, $addOnlyIfCached, $details, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1216,14 +1221,15 @@ class WebDownloadsApi
      * @param  string|null $name The name you want the torrent to be. Optional. (optional)
      * @param  bool|null $asQueued Tells TorBox you want this web download.instantly queued. Optional. (optional, default to false)
      * @param  bool|null $addOnlyIfCached Only adds the download if it is cached on TorBox. If not cached, it won&#39;t be added. (optional, default to false)
+     * @param  bool|null $details Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can&#39;t be read. Queued adds don&#39;t return it. Optional. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWebDownload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWebDownloadAsync($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['createWebDownload'][0])
+    public function createWebDownloadAsync($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, $details = false, string $contentType = self::contentTypes['createWebDownload'][0])
     {
-        return $this->createWebDownloadAsyncWithHttpInfo($link, $password, $name, $asQueued, $addOnlyIfCached, $contentType)
+        return $this->createWebDownloadAsyncWithHttpInfo($link, $password, $name, $asQueued, $addOnlyIfCached, $details, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1241,15 +1247,16 @@ class WebDownloadsApi
      * @param  string|null $name The name you want the torrent to be. Optional. (optional)
      * @param  bool|null $asQueued Tells TorBox you want this web download.instantly queued. Optional. (optional, default to false)
      * @param  bool|null $addOnlyIfCached Only adds the download if it is cached on TorBox. If not cached, it won&#39;t be added. (optional, default to false)
+     * @param  bool|null $details Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can&#39;t be read. Queued adds don&#39;t return it. Optional. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWebDownload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createWebDownloadAsyncWithHttpInfo($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['createWebDownload'][0])
+    public function createWebDownloadAsyncWithHttpInfo($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, $details = false, string $contentType = self::contentTypes['createWebDownload'][0])
     {
         $returnType = '\TorBox\Sdk\Model\CreateWebDownloadResponse';
-        $request = $this->createWebDownloadRequest($link, $password, $name, $asQueued, $addOnlyIfCached, $contentType);
+        $request = $this->createWebDownloadRequest($link, $password, $name, $asQueued, $addOnlyIfCached, $details, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1303,12 +1310,13 @@ class WebDownloadsApi
      * @param  string|null $name The name you want the torrent to be. Optional. (optional)
      * @param  bool|null $asQueued Tells TorBox you want this web download.instantly queued. Optional. (optional, default to false)
      * @param  bool|null $addOnlyIfCached Only adds the download if it is cached on TorBox. If not cached, it won&#39;t be added. (optional, default to false)
+     * @param  bool|null $details Returns the web download in data.details. A cached add returns the cached item. An uncached add returns what the database has right after the add, or null if it can&#39;t be read. Queued adds don&#39;t return it. Optional. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createWebDownload'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createWebDownloadRequest($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, string $contentType = self::contentTypes['createWebDownload'][0])
+    public function createWebDownloadRequest($link, $password = null, $name = null, $asQueued = false, $addOnlyIfCached = false, $details = false, string $contentType = self::contentTypes['createWebDownload'][0])
     {
 
         // verify the required parameter 'link' is set
@@ -1317,6 +1325,7 @@ class WebDownloadsApi
                 'Missing the required parameter $link when calling createWebDownload'
             );
         }
+
 
 
 
@@ -1342,6 +1351,7 @@ class WebDownloadsApi
             'name' => $name,
             'as_queued' => $asQueued,
             'add_only_if_cached' => $addOnlyIfCached,
+            'details' => $details,
         ]);
 
         $formParams = $formDataProcessor->flatten($formData);
@@ -2145,6 +2155,426 @@ class WebDownloadsApi
             }
         }
 
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getWebDownload
+     *
+     * Get Web Download
+     *
+     * @param  int $id The id of the web download to get. A positive whole number. Required. (required)
+     * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Optional. (optional, default to false)
+     * @param  bool|null $files Whether to include the web download&#39;s files. With false, &#x60;files&#x60; and &#x60;expires_at&#x60; are left out. Default is true. Optional. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebDownload'] to see the possible values for this operation
+     *
+     * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return \TorBox\Sdk\Model\GetWebDownloadResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError
+     */
+    public function getWebDownload($id, $bypassCache = false, $files = true, string $contentType = self::contentTypes['getWebDownload'][0])
+    {
+        list($response) = $this->getWebDownloadWithHttpInfo($id, $bypassCache, $files, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getWebDownloadWithHttpInfo
+     *
+     * Get Web Download
+     *
+     * @param  int $id The id of the web download to get. A positive whole number. Required. (required)
+     * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Optional. (optional, default to false)
+     * @param  bool|null $files Whether to include the web download&#39;s files. With false, &#x60;files&#x60; and &#x60;expires_at&#x60; are left out. Default is true. Optional. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebDownload'] to see the possible values for this operation
+     *
+     * @throws \TorBox\Sdk\ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws \InvalidArgumentException
+     * @return array of \TorBox\Sdk\Model\GetWebDownloadResponse|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError|\TorBox\Sdk\Model\ApiError, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getWebDownloadWithHttpInfo($id, $bypassCache = false, $files = true, string $contentType = self::contentTypes['getWebDownload'][0])
+    {
+        $request = $this->getWebDownloadRequest($id, $bypassCache, $files, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse ? $eResponse->getHeaders() : null,
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\GetWebDownloadResponse',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TorBox\Sdk\Model\ApiError',
+                        $request,
+                        $response,
+                    );
+            }
+
+            
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\TorBox\Sdk\Model\GetWebDownloadResponse',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\GetWebDownloadResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TorBox\Sdk\Model\ApiError',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getWebDownloadAsync
+     *
+     * Get Web Download
+     *
+     * @param  int $id The id of the web download to get. A positive whole number. Required. (required)
+     * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Optional. (optional, default to false)
+     * @param  bool|null $files Whether to include the web download&#39;s files. With false, &#x60;files&#x60; and &#x60;expires_at&#x60; are left out. Default is true. Optional. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebDownload'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWebDownloadAsync($id, $bypassCache = false, $files = true, string $contentType = self::contentTypes['getWebDownload'][0])
+    {
+        return $this->getWebDownloadAsyncWithHttpInfo($id, $bypassCache, $files, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getWebDownloadAsyncWithHttpInfo
+     *
+     * Get Web Download
+     *
+     * @param  int $id The id of the web download to get. A positive whole number. Required. (required)
+     * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Optional. (optional, default to false)
+     * @param  bool|null $files Whether to include the web download&#39;s files. With false, &#x60;files&#x60; and &#x60;expires_at&#x60; are left out. Default is true. Optional. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebDownload'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getWebDownloadAsyncWithHttpInfo($id, $bypassCache = false, $files = true, string $contentType = self::contentTypes['getWebDownload'][0])
+    {
+        $returnType = '\TorBox\Sdk\Model\GetWebDownloadResponse';
+        $request = $this->getWebDownloadRequest($id, $bypassCache, $files, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getWebDownload'
+     *
+     * @param  int $id The id of the web download to get. A positive whole number. Required. (required)
+     * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Optional. (optional, default to false)
+     * @param  bool|null $files Whether to include the web download&#39;s files. With false, &#x60;files&#x60; and &#x60;expires_at&#x60; are left out. Default is true. Optional. (optional, default to true)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getWebDownload'] to see the possible values for this operation
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getWebDownloadRequest($id, $bypassCache = false, $files = true, string $contentType = self::contentTypes['getWebDownload'][0])
+    {
+
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling getWebDownload'
+            );
+        }
+        if ($id > 9223372036854776000) {
+            throw new \InvalidArgumentException('invalid value for "$id" when calling WebDownloadsApi.getWebDownload, must be smaller than or equal to 9223372036854776000.');
+        }
+        if ($id <= 0) {
+            throw new \InvalidArgumentException('invalid value for "$id" when calling WebDownloadsApi.getWebDownload, must be bigger than 0.');
+        }
+        
+
+
+
+        $resourcePath = '/v1/api/webdl/myitem';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $bypassCache,
+            'bypass_cache', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $id,
+            'id', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            true // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $files,
+            'files', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
 
         $defaultHeaders = [];
         if ($this->config->getUserAgent()) {
@@ -3050,7 +3480,7 @@ class WebDownloadsApi
      *
      * Get Web Download List
      *
-     * @param  int|null $id Determines the web download requested, will return an object rather than list. Filters are ignored. Optional. (optional)
+     * @param  int|null $id Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
      * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. (optional, default to 1000)
@@ -3083,7 +3513,7 @@ class WebDownloadsApi
      *
      * Get Web Download List
      *
-     * @param  int|null $id Determines the web download requested, will return an object rather than list. Filters are ignored. Optional. (optional)
+     * @param  int|null $id Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
      * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. (optional, default to 1000)
@@ -3282,7 +3712,7 @@ class WebDownloadsApi
      *
      * Get Web Download List
      *
-     * @param  int|null $id Determines the web download requested, will return an object rather than list. Filters are ignored. Optional. (optional)
+     * @param  int|null $id Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
      * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. (optional, default to 1000)
@@ -3318,7 +3748,7 @@ class WebDownloadsApi
      *
      * Get Web Download List
      *
-     * @param  int|null $id Determines the web download requested, will return an object rather than list. Filters are ignored. Optional. (optional)
+     * @param  int|null $id Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
      * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. (optional, default to 1000)
@@ -3391,7 +3821,7 @@ class WebDownloadsApi
     /**
      * Create request for operation 'getWebDownloadList'
      *
-     * @param  int|null $id Determines the web download requested, will return an object rather than list. Filters are ignored. Optional. (optional)
+     * @param  int|null $id Deprecated, use /v1/api/webdl/myitem. Returns that one web download as an object rather than a list. Filters are ignored. Optional. (optional)
      * @param  bool|null $bypassCache Allows you to bypass the cached data, and always get fresh information. Useful if constantly querying for fresh download stats. Otherwise, we request that you save our database a few calls. (optional, default to false)
      * @param  int|null $offset Determines the offset of items to get from the database. With filters, it skips that many matching web downloads. Default is 0. Optional. (optional, default to 0)
      * @param  int|null $limit Determines the number of items to recieve per request. Default is 1000. Without filters, up to one more item may be returned. Optional. (optional, default to 1000)

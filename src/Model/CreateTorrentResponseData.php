@@ -61,6 +61,7 @@ class CreateTorrentResponseData implements ModelInterface, ArrayAccess, \JsonSer
         'hash' => 'string',
         'torrentId' => 'int',
         'authId' => 'string',
+        'details' => '\TorBox\Sdk\Model\CreateTorrentResponseDataDetails',
         'name' => 'string',
         'queuedId' => 'int'
     ];
@@ -76,6 +77,7 @@ class CreateTorrentResponseData implements ModelInterface, ArrayAccess, \JsonSer
         'hash' => null,
         'torrentId' => 'int64',
         'authId' => null,
+        'details' => null,
         'name' => null,
         'queuedId' => 'int64'
     ];
@@ -89,6 +91,7 @@ class CreateTorrentResponseData implements ModelInterface, ArrayAccess, \JsonSer
         'hash' => false,
         'torrentId' => false,
         'authId' => false,
+        'details' => false,
         'name' => false,
         'queuedId' => false
     ];
@@ -182,6 +185,7 @@ class CreateTorrentResponseData implements ModelInterface, ArrayAccess, \JsonSer
         'hash' => 'hash',
         'torrentId' => 'torrent_id',
         'authId' => 'auth_id',
+        'details' => 'details',
         'name' => 'name',
         'queuedId' => 'queued_id'
     ];
@@ -195,6 +199,7 @@ class CreateTorrentResponseData implements ModelInterface, ArrayAccess, \JsonSer
         'hash' => 'setHash',
         'torrentId' => 'setTorrentId',
         'authId' => 'setAuthId',
+        'details' => 'setDetails',
         'name' => 'setName',
         'queuedId' => 'setQueuedId'
     ];
@@ -208,6 +213,7 @@ class CreateTorrentResponseData implements ModelInterface, ArrayAccess, \JsonSer
         'hash' => 'getHash',
         'torrentId' => 'getTorrentId',
         'authId' => 'getAuthId',
+        'details' => 'getDetails',
         'name' => 'getName',
         'queuedId' => 'getQueuedId'
     ];
@@ -272,6 +278,7 @@ class CreateTorrentResponseData implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('hash', $data ?? [], null);
         $this->setIfExists('torrentId', $data ?? [], null);
         $this->setIfExists('authId', $data ?? [], null);
+        $this->setIfExists('details', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('queuedId', $data ?? [], null);
     }
@@ -395,6 +402,33 @@ class CreateTorrentResponseData implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable authId cannot be null');
         }
         $this->container['authId'] = $authId;
+
+        return $this;
+    }
+
+    /**
+     * Gets details
+     *
+     * @return \TorBox\Sdk\Model\CreateTorrentResponseDataDetails|null
+     */
+    public function getDetails()
+    {
+        return $this->container['details'];
+    }
+
+    /**
+     * Sets details
+     *
+     * @param \TorBox\Sdk\Model\CreateTorrentResponseDataDetails|null $details details
+     *
+     * @return self
+     */
+    public function setDetails($details)
+    {
+        if (is_null($details)) {
+            throw new \InvalidArgumentException('non-nullable details cannot be null');
+        }
+        $this->container['details'] = $details;
 
         return $this;
     }
