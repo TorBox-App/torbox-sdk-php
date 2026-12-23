@@ -3,7 +3,7 @@
 Requires PHP 8.1 or later and Composer.
 
 ```bash
-composer require "torbox/sdk:9.4.2026121401"
+composer require "torbox/sdk:9.4.2026122301"
 ```
 
 ## Quick start
