@@ -21,7 +21,7 @@ final class TorBox
         $this->config = (new Configuration())
             ->setHost(rtrim($baseUrl, '/'))
             ->setAccessToken($apiKey)
-            ->setUserAgent('torbox-php/9.4.2026122301');
+            ->setUserAgent('torbox-php/9.4.2026122503');
         $this->http = $http ?? new Client(['timeout' => $timeout]);
     }
 
